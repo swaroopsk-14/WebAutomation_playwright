@@ -1,0 +1,33 @@
+{
+  "name": "playwright-bdd-framework",
+  "version": "1.0.0",
+  "description": "Professional web automation framework with Playwright TypeScript, Cucumber BDD, and enhanced Allure reporting",
+  "main": "index.js",
+  "scripts": {
+    "test": "cucumber-js --require \"src/hooks/global-setup.ts\" --require \"src/step-definitions/browser/**/*.ts\" --require-module ts-node/register --format allure-cucumberjs/reporter --format-options \"{\\\"resultsDir\\\":\\\"./reports/allure-results\\\"}\" src/features/*.feature",
+    "test:visible": "set HEADLESS=false && cucumber-js --require \"src/hooks/global-setup.ts\" --require \"src/step-definitions/browser/**/*.ts\" --require-module ts-node/register --format allure-cucumberjs/reporter --format-options \"{\\\"resultsDir\\\":\\\"./reports/allure-results\\\"}\" src/features/*.feature",
+    "test:web": "cucumber-js --require \"src/hooks/global-setup.ts\" --require \"src/step-definitions/browser/**/*.ts\" --require-module ts-node/register --tags @web --format allure-cucumberjs/reporter --format-options \"{\\\"resultsDir\\\":\\\"./reports/allure-results\\\"}\"",
+    "playwright:install": "playwright install",
+    "report:allure": "allure generate reports/allure-results --clean --output allure-report && allure open allure-report"
+  },
+  "keywords": [
+    "playwright",
+    "bdd",
+    "cucumber",
+    "typescript",
+    "automation",
+    "web-testing",
+    "allure",
+    "selenium-alternative"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.2.0",
+    "@playwright/test": "^1.55.0",
+    "allure-cucumberjs": "^3.3.3",
+    "allure-playwright": "^3.3.3",
+    "playwright-core": "^1.55.0",
+    "ts-node": "^10.9.2"
+  }
+}
